@@ -21,7 +21,7 @@ async function handler(
   if (typeof id !== 'string') {
     return res.status(400).json({
       success: false,
-      message: 'Invalid investment ID'
+      message: 'ID de inversión inválido'
     });
   }
 
@@ -32,7 +32,7 @@ async function handler(
     if (!investment) {
       return res.status(404).json({
         success: false,
-        message: 'Investment not found'
+        message: 'Inversión no encontrada'
       });
     }
 
@@ -42,20 +42,20 @@ async function handler(
     if (deleted) {
       return res.status(200).json({
         success: true,
-        message: 'Investment deleted successfully',
+        message: 'Inversión eliminada exitosamente',
         data: investment
       });
     }
 
     return res.status(500).json({
       success: false,
-      message: 'Failed to delete investment'
+      message: 'Error al eliminar la inversión'
     });
   }
 
   return res.status(405).json({
     success: false,
-    message: 'Method not allowed'
+    message: 'Método no permitido'
   });
 }
 

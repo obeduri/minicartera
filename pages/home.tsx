@@ -1,11 +1,12 @@
 "use client";
 
-import { Badge, Box, Button, Flex, Heading, Input, Text, VStack } from "@chakra-ui/react";
+import { Box, Button, Flex, Heading, Input, Text, VStack } from "@chakra-ui/react";
 
 import { FaMoneyBill } from "react-icons/fa";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { GoPlusCircle } from "react-icons/go";
 import { useState } from "react";
+import Swal from "sweetalert2";
 
 // Tipo de inversión
 interface Investment {
@@ -34,7 +35,12 @@ export default function Home() {
         e.preventDefault();
 
         if (!asset || !amount || !profitability) {
-            alert("Por favor completa todos los campos");
+            Swal.fire({
+                icon: "warning",
+                title: "Campos incompletos",
+                text: "Por favor completa todos los campos",
+                confirmButtonColor: "#3085d6"
+            });
             return;
         }
 
@@ -51,13 +57,41 @@ export default function Home() {
         setAsset("");
         setAmount("");
         setProfitability("");
+
+        // Mostrar toast de éxito
+        Swal.fire({
+            toast: true,
+            position: "top-end",
+            icon: "success",
+            title: "¡Inversión agregada exitosamente!",
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true
+        });
     };
 
     // Eliminar inversión
     const handleDeleteInvestment = (id: number) => {
-        if (confirm("¿Estás seguro de que deseas eliminar esta inversión?")) {
-            setInvestments(investments.filter(inv => inv.id !== id));
-        }
+        Swal.fire({
+            title: "¿Estás seguro?",
+            text: "¿Deseas eliminar esta inversión?",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#d33",
+            cancelButtonColor: "#3085d6",
+            confirmButtonText: "Sí, eliminar",
+            cancelButtonText: "Cancelar"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                setInvestments(investments.filter(inv => inv.id !== id));
+                Swal.fire({
+                    title: "¡Eliminada!",
+                    text: "La inversión ha sido eliminada.",
+                    icon: "success",
+                    confirmButtonColor: "#3085d6"
+                });
+            }
+        });
     };
 
     // Calcular totales
@@ -110,21 +144,6 @@ export default function Home() {
                                 _hover={{ shadow: "lg", transform: "translateY(-2px)" }}
                                 transition="all 0.2s"
                             >
-                                {/* Badge de rentabilidad */}
-                                <Badge
-                                    position="absolute"
-                                    top={{ base: 2, sm: 3 }}
-                                    right={{ base: 2, sm: 3 }}
-                                    colorScheme={investment.profitability >= 0 ? "green" : "red"}
-                                    fontSize={{ base: "xs", sm: "sm" }}
-                                    px={{ base: 2, sm: 3 }}
-                                    py={1}
-                                    borderRadius="full"
-                                    fontWeight="bold"
-                                >
-                                    {investment.profitability > 0 ? '↗' : '↘'} {investment.profitability > 0 ? '+' : ''}{investment.profitability.toFixed(2)}%
-                                </Badge>
-
                                 <Flex gap={{ base: 2, sm: 3 }} align="start">
                                     {/* Avatar */}
                                     <Flex
@@ -143,7 +162,7 @@ export default function Home() {
                                     </Flex>
 
                                     {/* Contenido */}
-                                    <Box flex="1" minW="0">
+                                    <Box flex="1" minW="0" pr={{ base: "60px", sm: "70px" }}>
                                         <Heading
                                             as="h3"
                                             size={{ base: "sm", sm: "md" }}
@@ -195,8 +214,11 @@ export default function Home() {
                                         </Flex>
                                     </Box>
 
-                                    {/* Botón eliminar */}
+                                    {/* Botón eliminar - positioned absolutely */}
                                     <Button
+                                        position="absolute"
+                                        top={{ base: 3, sm: 4 }}
+                                        right={{ base: 3, sm: 4 }}
                                         size={{ base: "sm", sm: "md" }}
                                         onClick={() => handleDeleteInvestment(investment.id)}
                                         className="parval-red"
@@ -204,7 +226,7 @@ export default function Home() {
                                         _hover={{ bg: "var(--palval-red)", color: "white" }}
                                         minW="auto"
                                     >
-                                        <FaRegTrashCan />
+                                        <FaRegTrashCan color="white" />
                                     </Button>
                                 </Flex>
                             </Box>

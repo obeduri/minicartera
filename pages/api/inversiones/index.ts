@@ -39,7 +39,7 @@ async function handler(
     if (!validation.success) {
       return res.status(400).json({
         success: false,
-        message: `Validation error: ${validation.error.errors.map(e => e.message).join(', ')}`
+        message: `Error de validación: ${validation.error.issues.map(e => e.message).join(', ')}`
       });
     }
 
