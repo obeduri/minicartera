@@ -1,4 +1,4 @@
-import { Box, Button, Flex, Image, Input, Stack, Text } from "@chakra-ui/react"
+import { Box, Button, Flex, Image, Input, Text } from "@chakra-ui/react"
 import { FiEye, FiEyeOff } from "react-icons/fi"
 
 import Link from "next/link"

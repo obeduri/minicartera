@@ -1,0 +1,200 @@
+{
+	"info": {
+		"_postman_id": "e79402db-3f18-462c-9ff7-cc9090528ec8",
+		"name": "MiniCartera - Obed",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27066362",
+		"_collection_link": "https://restless-crescent-790866.postman.co/workspace/Humane~3f87a5fb-0790-4cae-b9ce-5c7a6f8d1bdc/collection/27066362-e79402db-3f18-462c-9ff7-cc9090528ec8?action=share&source=collection_link&creator=27066362"
+	},
+	"item": [
+		{
+			"name": "Login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Scripts → Post-response (LOGIN request)\r",
+							"(function () {\r",
+							"  let body;\r",
+							"  try { body = pm.response.json(); } catch(e) {}\r",
+							"\r",
+							"  const fromJson =\r",
+							"    body?.access_token ||\r",
+							"    body?.token ||\r",
+							"    body?.jwt ||\r",
+							"    body?.data?.access_token ||\r",
+							"    body?.data?.token;\r",
+							"\r",
+							"  const authHeader = pm.response.headers.get('Authorization'); // e.g. \"Bearer <token>\"\r",
+							"  const fromHeader = authHeader?.split(' ')[1];\r",
+							"\r",
+							"  // Fallback: grab any JWT-looking string in the response text\r",
+							"  const text = pm.response.text();\r",
+							"  const jwtMatch = text.match(/([A-Za-z0-9\\-_]+\\.[A-Za-z0-9\\-_]+\\.[A-Za-z0-9\\-_]+)/);\r",
+							"\r",
+							"  const token = fromJson || fromHeader || jwtMatch?.[1];\r",
+							"\r",
+							"  pm.test('Access token present', () => pm.expect(token, 'token').to.be.ok);\r",
+							"\r",
+							"  if (token) {\r",
+							"    // Save to COLLECTION so it’s visible/reusable\r",
+							"    pm.collectionVariables.set('bearerToken', token);\r",
+							"\r",
+							"    // (Optional) also create a request-local variable for this run\r",
+							"    pm.variables.set('bearerToken', token);\r",
+							"\r",
+							"    console.log('✅ bearerToken saved to collection:', token);\r",
+							"  } else {\r",
+							"    console.log('❌ No token found. Response keys:', body ? Object.keys(body) : '(non-JSON)');\r",
+							"  }\r",
+							"})();\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"console.log(\"request var bearerToken:\", pm.variables.get(\"bearerToken\"));\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\": \"analyst\",\r\n    \"password\": \"1234\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/login",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"login"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": null,
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Inversiones",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{bearerToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "text"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/inversiones",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"inversiones"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": null,
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "bearerToken",
+			"value": ""
+		}
+	]
+}
