@@ -1,8 +1,6 @@
 "use client";
 
-import "tailwindcss";
-
-import { Box, Button, Flex, Heading, Input, Table, Text } from "@chakra-ui/react";
+import { Badge, Box, Button, Flex, Heading, Input, Text, VStack } from "@chakra-ui/react";
 
 import { FaMoneyBill } from "react-icons/fa";
 import { FaRegTrashCan } from "react-icons/fa6";
@@ -22,7 +20,7 @@ const initialInvestments: Investment[] = [
     { id: 1, asset: "Acciones Apple", amount: 5000, profitability: 12.5 },
     { id: 2, asset: "Bonos del Tesoro", amount: 10000, profitability: 4.2 },
     { id: 3, asset: "Fondo Indexado S&P 500", amount: 15000, profitability: 8.7 },
-    { id: 4, asset: "Criptomonedas (BTC)", amount: 3000, profitability: -5.3 },
+    { id: 4, asset: "Pedro Hernandez", amount: 3000, profitability: -5.3 },
 ];
 
 export default function Home() {
@@ -91,65 +89,128 @@ export default function Home() {
                     </Box>
                 </Box>
 
-                {/* Tabla de inversiones */}
-                <Box className="bg-white rounded-lg shadow-lg overflow-hidden mb-4 sm:mb-8">
-                    <Box className="overflow-x-auto">
-                        <Table.Root variant="outline" size={{ base: "sm", md: "md" }}>
-                            <Table.Header>
-                                <Table.Row className="bg-gray-100 dark:bg-gray-700">
-                                    <Table.ColumnHeader className="px-2 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4 text-left text-xs sm:text-sm font-semibold" color="white">
-                                        Activo
-                                    </Table.ColumnHeader>
-                                    <Table.ColumnHeader className="px-2 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4 text-right text-xs sm:text-sm font-semibold" color="white">
-                                        Monto
-                                    </Table.ColumnHeader>
-                                    <Table.ColumnHeader className="px-2 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4 text-right text-xs sm:text-sm font-semibold" color="white">
-                                        Rent. (%)
-                                    </Table.ColumnHeader>
-                                    <Table.ColumnHeader className="px-2 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4 text-center text-xs sm:text-sm font-semibold" color="white">
-                                        Acciones
-                                    </Table.ColumnHeader>
-                                </Table.Row>
-                            </Table.Header>
-                            <Table.Body>
-                                {investments.map((investment) => (
-                                    <Table.Row
-                                        key={investment.id}
-                                        className="border-b border-gray-200 dark:border-gray-700 parval-yellow-hover transition-colors"
+                {/* Lista de inversiones */}
+                <VStack gap={{ base: 3, sm: 4 }} mb={4} align="stretch">
+                    {investments.map((investment) => {
+                        const initials = investment.asset
+                            .split(' ')
+                            .map(word => word[0])
+                            .join('')
+                            .substring(0, 2)
+                            .toUpperCase();
+
+                        return (
+                            <Box
+                                key={investment.id}
+                                bg="white"
+                                borderRadius="lg"
+                                shadow="md"
+                                p={{ base: 3, sm: 4 }}
+                                position="relative"
+                                _hover={{ shadow: "lg", transform: "translateY(-2px)" }}
+                                transition="all 0.2s"
+                            >
+                                {/* Badge de rentabilidad */}
+                                <Badge
+                                    position="absolute"
+                                    top={{ base: 2, sm: 3 }}
+                                    right={{ base: 2, sm: 3 }}
+                                    colorScheme={investment.profitability >= 0 ? "green" : "red"}
+                                    fontSize={{ base: "xs", sm: "sm" }}
+                                    px={{ base: 2, sm: 3 }}
+                                    py={1}
+                                    borderRadius="full"
+                                    fontWeight="bold"
+                                >
+                                    {investment.profitability > 0 ? '↗' : '↘'} {investment.profitability > 0 ? '+' : ''}{investment.profitability.toFixed(2)}%
+                                </Badge>
+
+                                <Flex gap={{ base: 2, sm: 3 }} align="start">
+                                    {/* Avatar */}
+                                    <Flex
+                                        w={{ base: "40px", sm: "48px" }}
+                                        h={{ base: "40px", sm: "48px" }}
+                                        borderRadius="full"
+                                        bg="var(--parval-text)"
+                                        color="white"
+                                        fontWeight="bold"
+                                        alignItems="center"
+                                        justifyContent="center"
+                                        fontSize={{ base: "sm", sm: "md" }}
+                                        flexShrink={0}
                                     >
-                                        <Table.Cell className="px-2 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4 font-medium text-xs sm:text-sm">
-                                            <Box className="max-w-[120px] sm:max-w-none truncate">
-                                                {investment.asset}
+                                        {initials}
+                                    </Flex>
+
+                                    {/* Contenido */}
+                                    <Box flex="1" minW="0">
+                                        <Heading
+                                            as="h3"
+                                            size={{ base: "sm", sm: "md" }}
+                                            mb={1}
+                                            overflow="hidden"
+                                            textOverflow="ellipsis"
+                                            whiteSpace="nowrap"
+                                        >
+                                            {investment.asset}
+                                        </Heading>
+
+                                        <Flex
+                                            mt={{ base: 2, sm: 3 }}
+                                            gap={{ base: 4, sm: 8 }}
+                                            flexWrap="wrap"
+                                        >
+                                            <Box>
+                                                <Text
+                                                    fontSize={{ base: "xs", sm: "sm" }}
+                                                    color="gray.500"
+                                                    mb={1}
+                                                >
+                                                    Inversión Total
+                                                </Text>
+                                                <Text
+                                                    fontSize={{ base: "md", sm: "lg" }}
+                                                    fontWeight="bold"
+                                                >
+                                                    ${investment.amount.toLocaleString('es-ES', { minimumFractionDigits: 0 })}
+                                                </Text>
                                             </Box>
-                                        </Table.Cell>
-                                        <Table.Cell className="px-2 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4 text-right text-xs sm:text-sm">
-                                            <Box className="whitespace-nowrap">
-                                                ${investment.amount.toLocaleString('es-ES', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
+
+                                            <Box>
+                                                <Text
+                                                    fontSize={{ base: "xs", sm: "sm" }}
+                                                    color="gray.500"
+                                                    mb={1}
+                                                >
+                                                    Rentabilidad
+                                                </Text>
+                                                <Text
+                                                    fontSize={{ base: "md", sm: "lg" }}
+                                                    fontWeight="bold"
+                                                    color={investment.profitability >= 0 ? 'var(--parval-green)' : 'var(--parval-red)'}
+                                                >
+                                                    {investment.profitability > 0 ? '+' : ''}{investment.profitability.toFixed(2)}%
+                                                </Text>
                                             </Box>
-                                        </Table.Cell>
-                                        <Table.Cell className="px-2 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4 text-right">
-                                            <span className={`font-semibold text-xs sm:text-sm ${investment.profitability >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
-                                                {investment.profitability > 0 ? '+' : ''}{investment.profitability.toFixed(1)}%
-                                            </span>
-                                        </Table.Cell>
-                                        <Table.Cell className="px-2 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4 text-center">
-                                            <Button
-                                                size={{ base: "xs", sm: "sm" }}
-                                                onClick={() => handleDeleteInvestment(investment.id)}
-                                                className="hover:opacity-80 transition-opacity parval-red"
-                                                display="flex"
-                                                gap={1}
-                                                alignItems="center"
-                                            >
-                                                <FaRegTrashCan /> <Box display={{ base: "none", sm: "inline" }}>Eliminar</Box>
-                                            </Button>
-                                        </Table.Cell>
-                                    </Table.Row>
-                                ))}
-                            </Table.Body>
-                        </Table.Root>
-                    </Box>
-                </Box>
+                                        </Flex>
+                                    </Box>
+
+                                    {/* Botón eliminar */}
+                                    <Button
+                                        size={{ base: "sm", sm: "md" }}
+                                        onClick={() => handleDeleteInvestment(investment.id)}
+                                        className="parval-red"
+                                        variant="ghost"
+                                        _hover={{ bg: "var(--palval-red)", color: "white" }}
+                                        minW="auto"
+                                    >
+                                        <FaRegTrashCan />
+                                    </Button>
+                                </Flex>
+                            </Box>
+                        );
+                    })}
+                </VStack>
 
                 {/* Formulario para agregar inversión */}
                 <Box bg="white" p={{ base: 3, sm: 4 }} shadow="lg" borderRadius="lg" marginTop={4}>
