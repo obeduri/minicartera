@@ -1,0 +1,392 @@
+{
+  "info": {
+    "name": "Mini API Inversiones",
+    "description": "API RESTful para gestión de inversiones con autenticación JWT y roles",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('token', response.token);",
+                  "    console.log('Token saved:', response.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"1234\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "login"]
+            },
+            "description": "Autenticar como administrador y obtener token JWT"
+          },
+          "response": []
+        },
+        {
+          "name": "Login Analyst",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('token', response.token);",
+                  "    console.log('Token saved:', response.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"analyst\",\n  \"password\": \"1234\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "login"]
+            },
+            "description": "Autenticar como analista (solo lectura) y obtener token JWT"
+          },
+          "response": []
+        },
+        {
+          "name": "Login Invalid Credentials",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"invalid\",\n  \"password\": \"wrong\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "login"]
+            },
+            "description": "Intentar login con credenciales inválidas (debe retornar 401)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Inversiones",
+      "item": [
+        {
+          "name": "Get All Inversiones",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/inversiones",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inversiones"]
+            },
+            "description": "Obtener todas las inversiones con estadísticas (requiere autenticación)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inversiones Without Token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inversiones",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inversiones"]
+            },
+            "description": "Intentar obtener inversiones sin token (debe retornar 401)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Inversion (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": \"Laura Fernández\",\n  \"activo\": \"Microsoft Corp. (MSFT)\",\n  \"monto\": 60000,\n  \"tipo\": \"acciones\",\n  \"rentabilidad\": 15.2\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inversiones",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inversiones"]
+            },
+            "description": "Crear nueva inversión (solo admin)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Inversion - Bonos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": \"Roberto Gómez\",\n  \"activo\": \"Bonos Corporativos AAA\",\n  \"monto\": 120000,\n  \"tipo\": \"bonos\",\n  \"rentabilidad\": 5.8\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inversiones",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inversiones"]
+            },
+            "description": "Crear inversión en bonos"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Inversion - Criptomonedas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": \"Sofía Ramírez\",\n  \"activo\": \"Ethereum (ETH)\",\n  \"monto\": 25000,\n  \"tipo\": \"criptomonedas\",\n  \"rentabilidad\": 35.7\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inversiones",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inversiones"]
+            },
+            "description": "Crear inversión en criptomonedas"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Inversion - Invalid Data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": \"\",\n  \"activo\": \"Test\",\n  \"monto\": -1000,\n  \"tipo\": \"invalid_type\",\n  \"rentabilidad\": 5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inversiones",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inversiones"]
+            },
+            "description": "Intentar crear inversión con datos inválidos (debe retornar 400)"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Inversion (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/inversiones/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inversiones", "1"]
+            },
+            "description": "Eliminar inversión por ID (solo admin)"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Non-Existent Inversion",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/inversiones/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inversiones", "999"]
+            },
+            "description": "Intentar eliminar inversión inexistente (debe retornar 404)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Role Testing",
+      "item": [
+        {
+          "name": "Analyst - Get Inversiones (Should Work)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text",
+                "description": "Use analyst token"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/inversiones",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inversiones"]
+            },
+            "description": "Analista puede ver inversiones (debe funcionar)"
+          },
+          "response": []
+        },
+        {
+          "name": "Analyst - Create Inversion (Should Fail)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text",
+                "description": "Use analyst token"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": \"Test Cliente\",\n  \"activo\": \"Test Activo\",\n  \"monto\": 10000,\n  \"tipo\": \"acciones\",\n  \"rentabilidad\": 5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/inversiones",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inversiones"]
+            },
+            "description": "Analista NO puede crear inversiones (debe retornar 403)"
+          },
+          "response": []
+        },
+        {
+          "name": "Analyst - Delete Inversion (Should Fail)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text",
+                "description": "Use analyst token"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/inversiones/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "inversiones", "1"]
+            },
+            "description": "Analista NO puede eliminar inversiones (debe retornar 403)"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
