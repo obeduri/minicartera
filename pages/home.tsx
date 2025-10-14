@@ -5,7 +5,8 @@ import { Box, Button, Flex, Heading, Input, Text, VStack } from "@chakra-ui/reac
 import { FaMoneyBill } from "react-icons/fa";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { GoPlusCircle } from "react-icons/go";
-import { MdLogout } from "react-icons/md";
+import { MdLogout, MdTrendingUp } from "react-icons/md";
+import { HiCurrencyDollar } from "react-icons/hi";
 import Swal from "sweetalert2";
 import router from "next/router";
 import { useState } from "react";
@@ -160,16 +161,112 @@ export default function Home() {
                 <Box className="w-full max-w-6xl" px={{ base: 2, sm: 4 }}>
                     {/* Resumen */}
                     <Box className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4" mb={4}>
-                        <Box bg="white" p={{ base: 3, sm: 4 }} shadow="lg" borderRadius="lg">
-                            <Text className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm mb-2">Monto Total Invertido</Text>
-                            <Text className="text-2xl sm:text-3xl font-bold" color={"var(--parval-green)"} wordBreak="break-word">
+                        {/* Monto Total Invertido */}
+                        <Box 
+                            bg="white" 
+                            p={{ base: 4, sm: 5 }} 
+                            shadow="lg" 
+                            borderRadius="xl"
+                            position="relative"
+                            overflow="hidden"
+                            _hover={{ shadow: "xl", transform: "translateY(-2px)" }}
+                            transition="all 0.3s"
+                        >
+                            {/* Icono de fondo decorativo */}
+                            <Box
+                                position="absolute"
+                                top="-10px"
+                                right="-10px"
+                                fontSize="80px"
+                                opacity="0.1"
+                                color="var(--parval-green)"
+                            >
+                                <HiCurrencyDollar />
+                            </Box>
+                            
+                            <Flex alignItems="center" gap={3} mb={2}>
+                                <Flex
+                                    w="48px"
+                                    h="48px"
+                                    borderRadius="lg"
+                                    bg="green.50"
+                                    color="var(--parval-green)"
+                                    alignItems="center"
+                                    justifyContent="center"
+                                    fontSize="2xl"
+                                >
+                                    <HiCurrencyDollar />
+                                </Flex>
+                                <Text 
+                                    className="text-gray-600 dark:text-gray-400" 
+                                    fontSize={{ base: "sm", sm: "md" }}
+                                    fontWeight="medium"
+                                >
+                                    Monto Total Invertido
+                                </Text>
+                            </Flex>
+                            
+                            <Text 
+                                className="text-2xl sm:text-3xl font-bold" 
+                                color={"var(--parval-green)"} 
+                                wordBreak="break-word"
+                                ml="60px"
+                            >
                                 ${totalAmount.toLocaleString('es-ES', { minimumFractionDigits: 2 })}
                             </Text>
                         </Box>
-                        <Box bg="white" p={{ base: 3, sm: 4 }} shadow="lg" borderRadius="lg">
-                            <Text className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm mb-2">Rentabilidad Promedio</Text>
-                            <Text className="text-2xl sm:text-3xl font-bold" color={avgProfitability >= 0 ? 'var(--parval-green)' : 'var(--parval-red)'}>
-                                {avgProfitability.toFixed(2)}%
+
+                        {/* Rentabilidad Promedio */}
+                        <Box 
+                            bg="white" 
+                            p={{ base: 4, sm: 5 }} 
+                            shadow="lg" 
+                            borderRadius="xl"
+                            position="relative"
+                            overflow="hidden"
+                            _hover={{ shadow: "xl", transform: "translateY(-2px)" }}
+                            transition="all 0.3s"
+                        >
+                            {/* Icono de fondo decorativo */}
+                            <Box
+                                position="absolute"
+                                top="-10px"
+                                right="-10px"
+                                fontSize="80px"
+                                opacity="0.1"
+                                color={avgProfitability >= 0 ? 'var(--parval-green)' : 'var(--parval-red)'}
+                            >
+                                <MdTrendingUp />
+                            </Box>
+                            
+                            <Flex alignItems="center" gap={3} mb={2}>
+                                <Flex
+                                    w="48px"
+                                    h="48px"
+                                    borderRadius="lg"
+                                    bg={avgProfitability >= 0 ? 'green.50' : 'red.50'}
+                                    color={avgProfitability >= 0 ? 'var(--parval-green)' : 'var(--parval-red)'}
+                                    alignItems="center"
+                                    justifyContent="center"
+                                    fontSize="2xl"
+                                >
+                                    <MdTrendingUp />
+                                </Flex>
+                                <Text 
+                                    className="text-gray-600 dark:text-gray-400" 
+                                    fontSize={{ base: "sm", sm: "md" }}
+                                    fontWeight="medium"
+                                >
+                                    Rentabilidad Promedio
+                                </Text>
+                            </Flex>
+                            
+                            <Text 
+                                className="text-2xl sm:text-3xl font-bold" 
+                                color={avgProfitability >= 0 ? 'var(--parval-green)' : 'var(--parval-red)'}
+                                ml="60px"
+                            >
+                                {avgProfitability >= 0 ? '+' : ''}{avgProfitability.toFixed(2)}%
                             </Text>
                         </Box>
                     </Box>
@@ -198,15 +295,15 @@ export default function Home() {
                                     <Flex gap={{ base: 2, sm: 3 }} align="start">
                                         {/* Avatar */}
                                         <Flex
-                                            w={{ base: "40px", sm: "48px" }}
-                                            h={{ base: "40px", sm: "48px" }}
+                                            w="48px"
+                                            h="48px"
                                             borderRadius="full"
                                             bg="var(--parval-text)"
                                             color="white"
                                             fontWeight="bold"
                                             alignItems="center"
                                             justifyContent="center"
-                                            fontSize={{ base: "sm", sm: "md" }}
+                                            fontSize="md"
                                             flexShrink={0}
                                         >
                                             {initials}

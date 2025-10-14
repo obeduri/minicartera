@@ -22,9 +22,7 @@ API RESTful para gestión de inversiones con autenticación JWT y control de acc
 ### 1. Instalar Dependencias
 
 ```bash
-pnpm install
-pnpm add jsonwebtoken bcryptjs
-pnpm add -D @types/jsonwebtoken @types/bcryptjs
+pnpm install 
 ```
 
 ### 2. Iniciar el Servidor
@@ -58,9 +56,11 @@ curl -X GET http://localhost:3000/api/inversiones \
 ## 📡 Endpoints
 
 ### Autenticación
+
 - `POST /api/login` - Autenticar y obtener JWT
 
 ### Inversiones
+
 - `GET /api/inversiones` - Listar inversiones (requiere auth)
 - `POST /api/inversiones` - Crear inversión (solo admin)
 - `DELETE /api/inversiones/:id` - Eliminar inversión (solo admin)
