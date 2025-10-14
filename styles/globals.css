@@ -2,6 +2,8 @@
 
 :root {
   --parval-yellow: #f3b90e;
+  --palval-red: #ff7373;
+  --parval-green: #05dd42;
   --parval-text: #1f2124;
   --parval-muted: #2e2e2e;
 }
@@ -12,6 +14,32 @@ body {
 
 .parval-yellow {
   background: var(--parval-yellow) !important;
+}
+
+.parval-yellow-hover:hover {
+  color: var(--parval-text) !important;
+  background: var(--parval-yellow) !important;
+  cursor: pointer !important;
+}
+
+.parval-red {
+  background: var(--palval-red) !important;
+}
+
+.parval-red-hover:hover {
+  color: var(--parval-text) !important;
+  background: var(--palval-red) !important;
+  cursor: pointer !important;
+}
+
+.parval-green {
+  background: var(--parval-green) !important;
+}
+
+.parval-green-hover:hover {
+  color: var(--parval-text) !important;
+  background: var(--parval-green) !important;
+  cursor: pointer !important;
 }
 
 .text-center {
