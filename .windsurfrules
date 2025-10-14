@@ -1,0 +1,85 @@
+# Windsurf Rules for minicartera
+
+## Tooling & Package Manager
+
+1) Use **pnpm** for all commands (install, run, add/remove deps). Do NOT use npm or yarn.
+2) Run dev/build with the project scripts:
+   - Dev: `pnpm dev` (Next.js with Turbopack)
+   - Build: `pnpm build` (Next.js with Turbopack)
+   - Start: `pnpm start`
+   - Lint: `pnpm lint`
+
+## Framework & Runtime
+
+3) The app is **Next.js 15** with **React 19**. Prefer the **App Router** and Server Components by default; add `"use client"` only when needed.
+4) Use `next/link`, `next/navigation`, and `next/image` idioms. Avoid legacy `pages/` unless explicitly asked.
+5) All new code is **TypeScript**. Enable strict types and add/adjust `.d.ts` as needed.
+
+## UI System
+
+6) We use **Chakra UI v3** *and* **Tailwind CSS v4**:
+   - Chakra for component primitives (buttons, modals, forms) and accessible patterns.
+   - Tailwind for layout, spacing, and quick utility styles.
+   - Prefer one approach per component to avoid style clashes; if mixing, put layout in Tailwind and interactive parts in Chakra.
+7) For theming, integrate **`next-themes`** with Chakra’s `ColorModeScript`/provider where appropriate; support light/dark switching via system preference.
+
+## Auth & Session
+
+8) Use **next-auth v4** for authentication. Keep providers minimal and file-scoped:
+   - Use route handlers in `app/api/auth/[...nextauth]/route.ts`.
+   - Use `getServerSession` in Server Components for session access; `useSession` in Client Components only when necessary.
+9) Do not introduce new auth libraries without explicit instruction.
+
+## Data Validation & Forms
+
+10) Use **Zod** for all runtime validation (API inputs, form schemas). Derive TS types from Zod (`z.infer`) instead of duplicating interfaces.
+
+## Security & Headers
+
+11) **Do not use `helmet` in the Edge runtime or client code.** If security headers are needed, set them via:
+    - `next.config.js` `headers()` function, or
+    - `middleware.ts` with `Response` headers for non-edge-incompatible features.
+12) Avoid exposing secrets to the client. Use `process.env.*` only on the server; for client-safe values, prefix with `NEXT_PUBLIC_`.
+
+## Project Structure & Conventions
+
+13) Prefer the following layout (create if missing):
+    - `app/` (routes, layouts, route handlers)
+    - `app/(marketing)` / `app/(app)` for route groups when helpful
+    - `components/` (cohesive, reusable UI pieces)
+    - `lib/` (server utilities, clients, helpers)
+    - `styles/` only for Tailwind entry (Tailwind v4 default) or minimal global CSS
+    - `schemas/` (Zod schemas) when domain grows
+14) Name files and exports clearly; one default export React component per file.
+15) Use absolute imports with `@/` if configured; otherwise keep relative imports concise.
+
+## ESLint & Quality
+
+16) Lint with **eslint@9** + **eslint-config-next@15**. Fix lint errors before committing.
+17) Prefer `async/await` over promise chains and handle errors explicitly.
+
+## Performance & DX
+
+18) Prefer Server Components, `fetch()` with Next.js caching, and streaming where appropriate.
+19) Keep client bundles lean: avoid large client-only libs; move logic server-side if possible.
+20) Use `useTransition`/`useOptimistic` only when they improve UX; avoid unnecessary state on the client.
+
+## Styling Details (Tailwind v4 & Chakra)
+
+21) Tailwind v4: use utility classes; avoid custom config unless necessary. Don’t add external CSS frameworks.
+22) Chakra: wrap the app with `ChakraProvider` once; use theme tokens, not raw hex values.
+
+## Testing & Tooling
+
+23) Do not add Jest/Playwright/extra tooling unless requested.
+24) If you scaffold examples or new routes, include minimal tests only when asked.
+
+## Git & Changes
+
+25) Keep diffs small and cohesive. If a rule above constrains a change, state it in the PR description.
+
+## “Don’ts”
+
+26) Don’t introduce new state managers, UI kits, or CSS-in-JS libraries.
+27) Don’t create mixed styling within the same component (Tailwind + Chakra styles on the same element) unless unavoidable.
+28) Don’t use `helmet` in middleware running on Edge; prefer Next headers configuration.

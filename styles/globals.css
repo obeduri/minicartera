@@ -3,6 +3,9 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --parval-yellow: #f3b90e;
+  --parval-text: #1f2124;
+  --parval-muted: #2e2e2e;
 }
 
 @theme inline {
@@ -23,4 +26,15 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.parval-yellow {
+  background: var(--parval-yellow) !important;
+}
+
+.text-center {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  text-align: center !important;
 }
