@@ -212,7 +212,7 @@ export default function Home() {
                                 wordBreak="break-word"
                                 ml="60px"
                             >
-                                ${totalAmount.toLocaleString('es-ES', { minimumFractionDigits: 2 })}
+                                ${totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </Text>
                         </Box>
 
@@ -339,7 +339,7 @@ export default function Home() {
                                                         fontSize={{ base: "md", sm: "lg" }}
                                                         fontWeight="bold"
                                                     >
-                                                        ${investment.amount.toLocaleString('es-ES', { minimumFractionDigits: 0 })}
+                                                        ${investment.amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                     </Text>
                                                 </Box>
 
@@ -354,7 +354,7 @@ export default function Home() {
                                                     <Text
                                                         fontSize={{ base: "md", sm: "lg" }}
                                                         fontWeight="bold"
-                                                        color={investment.profitability >= 0 ? 'var(--parval-green)' : 'var(--parval-red)'}
+                                                        color={investment.profitability < 0 ? 'var(--parval-red)' : 'var(--parval-green)'}
                                                     >
                                                         {investment.profitability > 0 ? '+' : ''}{investment.profitability.toFixed(2)}%
                                                     </Text>
