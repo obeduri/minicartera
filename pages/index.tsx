@@ -1,6 +1,7 @@
 import { Box, Button, Flex, Image, Input, Stack, Text } from "@chakra-ui/react"
 import { FiEye, FiEyeOff } from "react-icons/fi"
 
+import Link from "next/link"
 import { useState } from "react"
 
 const Home = () => {
@@ -38,9 +39,11 @@ const Home = () => {
               </Box>
             </Box>
 
-            <Box className="flex items-center justify-end text-center">
-              <a href="#" className="text-sm parval-yellow">¿Olvidaste tu contraseña?</a>
-            </Box>
+            <Flex justifyContent="center" justify="center" alignItems="center" textAlign="center" flexDirection="column" >
+              <Link href="#" className="text-sm parval-yellow" style={{ display: 'flex', justifyContent: 'center' }}>
+                ¿Olvidaste tu contraseña?
+              </Link>
+            </Flex>
 
             <Button type="submit" size="md" className="w-full parval-yellow">Iniciar Sessión</Button>
           </Stack>
