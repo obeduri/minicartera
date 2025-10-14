@@ -41,7 +41,7 @@ const Home = () => {
           </Box>
 
           <Flex justifyContent="center" justify="center" alignItems="center" textAlign="center" flexDirection="column" >
-            <Link href="#" className="text-sm" >
+            <Link href="/forgot" className="text-sm" >
               ¿Olvidaste tu contraseña?
             </Link>
           </Flex>
